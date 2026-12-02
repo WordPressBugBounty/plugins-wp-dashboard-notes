@@ -174,13 +174,14 @@ input[type=text].add-list-item:-ms-input-placeholder {
 	background: rgba(76, 76, 76, 0.9);
 	position: absolute;
 	left: 0px;
-	top: 1.6em;
-	padding: 5px;
+	top: 1.3em;
+	padding: 8px;
 	border-radius: 4px;
 	font-size: 12px;
 	z-index: 99;
 	min-width: 55px;
 	text-align: center;
+	line-height: 1em;
 }
 .link-hover a {
 	color: white;

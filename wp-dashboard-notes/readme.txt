@@ -1,13 +1,13 @@
 === WP Dashboard Notes ===
 Contributors: sormano
-Tags: note, notes, dashboard notes, admin note, to do list
-Requires at least: 4.0
+Tags: note, notes, dashboard notes, wordpress notes, admin note, private note, notification, collaboration, workflow, to do list, note list, note widget
+Requires at least: 6.0
 Tested up to: 7.1
-Stable tag: 1.0.13
+Stable tag: 1.0.14
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
-Working with multiple persons on a website? Want to make notes? You can do just that with WP Dashboard Notes. Create beautiful notes with a nice user experience.
+Create beautiful dashboard notes with a nice user experience.
 
 == Description ==
 Working with multiple persons on a website? Want to make notes? You can do just that with WP Dashboard Notes. Create beautiful notes with a nice user experience.
@@ -138,6 +138,12 @@ function wpdn_add_style() {
 3. Normal white note
 
 == Changelog ==
+
+= 1.0.13 - 01/12/2026 =
+
+* [Update] - Tested with PHP 8.4
+* [Update] - Tested with WordPress 7.1
+* [Update] - Update allowed attributes for anchors
 
 = 1.0.13 - 27/08/2024 =
 
