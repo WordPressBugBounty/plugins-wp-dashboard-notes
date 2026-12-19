@@ -6,20 +6,29 @@ jQuery( document ).ready( function($) {
 
 	// Add list item
 	$( 'body, .list-item-content' ).on( 'keydown', '.add-list-item', function( e ) {
+		var value = $.trim( $(this).val() );
 
-		if( e.keyCode == 13 && $( this ).val() != '' ) {
-
-			var post_id 	= $( this ).closest( ".postbox" ).attr( 'id' );
-			var list_item 	= '<div class="list-item"><div class="dashicons dashicons-menu wpdn-note-sortable"></div><input type="checkbox"><span class="list-item-content" contenteditable="true">' + $( this ).val() + '</span><div class="delete-item dashicons dashicons-no-alt"></div></div>';
-
-			$( '#' + post_id + ' div.wp-dashboard-note' ).append( list_item );
-			$( this ).val( '' ); // Clear 'add item' field
-			$( this ).trigger( 'note-sortable' );
-
-			$( this ).trigger( 'wpdn-update', this );
-
+		if (e.key !== 'Enter' || e.isComposing || value === '') {
+			return;
 		}
 
+		var $note = $(this).closest('.postbox').find('div.wp-dashboard-note');
+		var $item = $(
+			'<div class="list-item">' +
+			'<div class="dashicons dashicons-menu wpdn-note-sortable"></div>' +
+			'<input type="checkbox">' +
+			'<span class="list-item-content" contenteditable="true"></span>' +
+			'<div class="delete-item dashicons dashicons-no-alt"></div>' +
+			'</div>'
+		);
+
+		$item.find('.list-item-content').text(value); // insert as text
+		$note.append($item);
+
+		$( this ).val( '' ); // Clear 'add item' field
+		$( this ).trigger( 'note-sortable' );
+
+		$( this ).trigger( 'wpdn-update', this );
 	});
 
 
@@ -73,7 +82,7 @@ jQuery( document ).ready( function($) {
 		};
 
 		$.post( ajaxurl, data, function( response ) {
-			$( '#note_' + data.post_id + ' .inside' ).html( response ).trigger( 'note-sortable' );;
+			$( '#note_' + data.post_id + ' .inside' ).html( response ).trigger( 'note-sortable' );
 		});
 
 		$( this ).trigger( 'wpdn-update', this );
@@ -93,10 +102,15 @@ jQuery( document ).ready( function($) {
 		}
 
 		$( '#' + post_id + ' .hndle .status' ).html( loading_icon );
+
+		var $copy = $('#' + post_id + ' div.wp-dashboard-note').clone();
+		$copy.find('.link-hover').remove();
+		var content = $copy.html();
+
 		var data = {
 			action: 			'wpdn_update_note',
 			post_id: 			post_id.replace( 'note_', '' ),
-			post_content: 		$( '#' + post_id + ' div.wp-dashboard-note' ).html(),
+			post_content: 		content,
 			post_title: 		$( '#' + post_id + ' .hndle .wpdn-title' ).html(),
 			note_visibility:	$( '#' + post_id + ' [data-visibility]' ).attr( 'data-visibility' ),
 			note_color_text:	$( '#' + post_id + ' [data-color-text]' ).attr( 'data-color-text' ),
@@ -108,6 +122,8 @@ jQuery( document ).ready( function($) {
 		$.post( ajaxurl, data, function( response ) {
 			$( '#' + post_id + ' .hndle .status' ).html( saved_icon );
 			$( '#' + post_id + ' .hndle .status *' ).fadeOut( 1000, function() { $( this ).html( '' ) });
+		}).fail( function( e ) {
+			alert('Note was not saved. Save contents before leaving the page.');
 		});
 
 	});
@@ -232,7 +248,14 @@ jQuery( document ).ready( function($) {
 
 	// Open link box when hovering a link
 	$( '.wp-dashboard-note-wrap a' ).hover( function() {
-		$( this ).append( '<span class="link-hover" contenteditable="false"><a href="' + $( this ).attr( 'href' ) + '" target="_blank" contenteditable="false">Open link</a></span>' );
+		const $a = $('<a>', {
+			href: $(this).attr('href'),
+			target: '_blank',
+			rel: 'noopener noreferrer',
+			contenteditable: 'false',
+			text: 'Open link'
+		});
+		$('<span>', {class: 'link-hover', contenteditable: 'false'}).append($a).appendTo($(this));
 	}, function() {
 		$( '.link-hover' ).remove();
 	});

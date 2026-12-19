@@ -59,21 +59,10 @@ class WPDN_Ajax {
 			die();
 		}
 
-		global $allowedposttags;
-		$allowed_html_tags          = $allowedposttags;
-		$allowed_html_tags['input'] = array(
-			'type' => 1,
-			'checked' => 1,
-		);
-		$allowed_html_tags['span'] = array(
-			'contenteditable' => 1,
-			'class' => 1,
-		);
-
 		$post = array(
 			'ID'           => $post_id,
 			'post_title'   => sanitize_text_field( $_POST['post_title'] ),
-			'post_content' => wp_kses( $_POST['post_content'], $allowed_html_tags ),
+			'post_content' => wp_kses( wp_unslash( $_POST['post_content'] ), WP_Dashboard_Notes()->allowed_tags() ),
 		);
 
 		wp_update_post( $post );
@@ -108,6 +97,10 @@ class WPDN_Ajax {
 		$curr_note_meta       = get_post_meta( $post_id, '_note', true );
 		$curr_note_visibility = $curr_note_meta['visibility'];
 		$note                 = get_post( $post_id );
+
+		if ( get_post_type( $post_id ) != 'note' ) {
+			die();
+		}
 
 		if ( $curr_note_visibility != 'public' && get_current_user_id() != $note->post_author ) {
 			die();

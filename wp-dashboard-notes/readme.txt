@@ -1,9 +1,9 @@
 === WP Dashboard Notes ===
 Contributors: sormano
-Tags: note, notes, dashboard notes, wordpress notes, admin note, private note, notification, collaboration, workflow, to do list, note list, note widget
+Tags: notes, dashboard notes, wordpress notes, admin note, to do list
 Requires at least: 6.0
-Tested up to: 7.1
-Stable tag: 1.0.14
+Tested up to: 7.2
+Stable tag: 1.0.15
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -67,7 +67,7 @@ function wpdn_add_style() {
 		[data-color-text=purple] {
 			color: white;
 		}
-		[data-color-text=purple] .wpdn-note-sortable {
+		[data-color-text=purple] .wpdn-note-sortable {
 			color: inherit;
 		}
 		[data-color-text=purple] .wpdn-add-item {
@@ -139,7 +139,16 @@ function wpdn_add_style() {
 
 == Changelog ==
 
-= 1.0.13 - 01/12/2026 =
+= 1.0.15 - 18/12/2026 =
+
+* [Update] - Tested with PHP 8.5
+* [Update] - Tested with WordPress 7.2
+* [Fix] - List type showing incorrectly
+* [Fix] - Don't save 'open link' popup within note
+* [Fix] - 'Open link' popup incorrect anchor encoding - reported by gravion-ux
+
+
+= 1.0.14 - 01/12/2026 =
 
 * [Update] - Tested with PHP 8.4
 * [Update] - Tested with WordPress 7.1

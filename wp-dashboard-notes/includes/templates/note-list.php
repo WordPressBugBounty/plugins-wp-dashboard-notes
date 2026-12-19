@@ -21,7 +21,7 @@
 							$status['visibility'] = 'public';
 						endif; ?>
 
-						<span class='wpdn-toggle-visibility' title='<?php _e( 'Visibility:', 'wp-dashboard-notes' ); ?> <?php echo esc_attr( $status['title'] ); ?>' data-visibility='<?php echo esc_attr( $status['visibility'] ); ?>'>
+						<span class='wpdn-toggle-visibility' title='<?php _e( 'Current visibility:', 'wp-dashboard-notes' ); ?> <?php echo esc_attr( $status['title'] ); ?>' data-visibility='<?php echo esc_attr( $status['visibility'] ); ?>'>
 							<div class='wpdn-visibility visibility-publish dashicons <?php echo esc_attr( $status['icon'] ); ?>'></div>
 						</span>
 
